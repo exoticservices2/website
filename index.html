@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head> 
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exotic Services | Premium Scripts & Bots</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --main-color: #ff00ff;
+    --bg-color: #0d0d0d;
+    --card-bg: #1a1a1a;
+    --text-color: #fff;
+    --hover-color: #e600e6;
+}
+body {
+    margin:0;
+    font-family:'Roboto',sans-serif;
+    background: linear-gradient(120deg,#0d0d0d,#1a1a1a);
+    color: var(--text-color);
+    overflow-x:hidden;
+}
+header {
+    display:flex;
+    justify-content:space-between;
+    padding:20px 50px;
+    background-color: rgba(26,26,26,0.95);
+    align-items:center;
+    position: sticky;
+    top:0;
+    z-index:100;
+    backdrop-filter: blur(8px);
+}
+header h1 { color: var(--main-color); margin:0; font-size:1.8em;}
+nav a { color: var(--text-color); margin-left:20px; text-decoration:none; font-weight:bold; transition:0.2s;}
+nav a:hover { color: var(--hover-color); }
+.hero {
+    position:relative;
+    text-align:center;
+    padding:120px 20px;
+    background: url('https://cdn.discordapp.com/attachments/1404211689356005528/1413339875528147034/f3b0c2fc66033f818df972c2e394ec12.png?ex=68bb92d4&is=68ba4154&hm=7e2c9ae1ad18047ca61086c8836a051260c38eb1b59bd28de6092594134ccc14&') center/cover no-repeat;
+    overflow:hidden;
+}
+.hero::after {
+    content:'';
+    position:absolute;
+    top:0; left:0;
+    width:100%; height:100%;
+    background: rgba(0,0,0,0.6);
+}
+.hero h2, .hero p, .hero a { position: relative; z-index:1; opacity:0; transform: translateY(30px); animation: fadeInUp 1s forwards; }
+.hero h2 { font-size:3em; margin-bottom:20px; animation-delay:0.3s;}
+.hero p { font-size:1.2em; margin-bottom:30px; animation-delay:0.6s;}
+.hero a { animation-delay:0.9s;}
+@keyframes fadeInUp { to { opacity:1; transform:translateY(0);} }
+.btn {
+    display:inline-block;
+    background-color: var(--main-color);
+    padding:14px 32px;
+    border-radius:10px;
+    color:#fff;
+    text-decoration:none;
+    font-weight:bold;
+    transition:0.3s;
+}
+.btn:hover { background-color: var(--hover-color); transform:scale(1.05);}
+section { padding:80px 20px; max-width:1200px; margin:auto; }
+h2.section-title { text-align:center; color: var(--main-color); font-size:2.5em; margin-bottom:60px;}
+.services { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:40px; }
+.service-card { background-color: var(--card-bg); padding:30px; border-radius:15px; transition:transform 0.3s, box-shadow 0.3s; opacity:0; transform: translateY(40px); }
+.service-card h3 { color: var(--main-color); margin-bottom:15px; font-size:1.5em; }
+.service-card p { font-size:0.95em; color:#ccc; line-height:1.5em; }
+.service-card:hover { transform: scale(1.05); box-shadow:0 0 25px var(--main-color);}
+.links-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:25px; margin-top:40px;}
+.link-card { background-color: var(--card-bg); padding:25px; border-radius:15px; text-align:center; transition:0.3s; opacity:0; transform: translateY(40px);}
+.link-card a { text-decoration:none; color: var(--main-color); font-weight:bold; display:block; margin-top:12px; transition:0.2s;}
+.link-card:hover { transform: translateY(-5px); box-shadow:0 0 20px var(--main-color);}
+footer { background-color: var(--card-bg); text-align:center; padding:30px; font-size:0.9em; color:#777; margin-top:50px;}
+
+/* Scroll animation JS will add "animate" class */
+.animate { opacity:1 !important; transform:translateY(0) !important; transition: all 0.6s ease-out;}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Exotic Services</h1>
+<nav>
+<a href="#services">Services</a>
+<a href="#links">Links</a>
+<a href="#discord">Server</a>
+</nav>
+</header>
+
+<div class="hero">
+<h2>Premium Scripts & Bots</h2>
+<p>Level up your Discord & Roblox experience</p>
+<a href="#links" class="btn">Get Started</a>
+</div>
+
+<section id="services">
+<h2 class="section-title">Our Services</h2>
+<div class="services">
+<div class="service-card"> <h3>Scripts</h3><p>Safe and efficient scripts for Roblox and other platforms.</p></div>
+<div class="service-card"> <h3>Executors</h3><p>Run scripts on Windows, Mac, iOS, and Android seamlessly.</p></div>
+<div class="service-card"> <h3>Raid Bots</h3><p>Automated bots for Discord events and management without breaking rules.</p></div>
+<div class="service-card"> <h3>Premium Tools</h3><p>Exclusive tools for members with advanced features and updates.</p></div>
+</div>
+</section>
+
+<section id="links">
+<h2 class="section-title">Useful Links</h2>
+<div class="links-grid">
+<div class="link-card"><h3>Join Our Discord</h3><a href="https://discord.gg/PYjNCXmJZk" target="_blank">Click Here</a></div>
+<div class="link-card"><h3>Get Scripts</h3><a href="https://discord.com/channels/1404198117640900678/1404391125103546438" target="_blank">Click Here</a></div>
+<div class="link-card"><h3>Executors</h3><a href="https://discord.com/channels/1404198117640900678/1405556582821007523" target="_blank">Click Here</a></div>
+<div class="link-card"><h3>Raid Bot Info</h3><a href="https://discord.com/oauth2/authorize?client_id=1404929259365076992" target="_blank">Click Here</a></div>
+</div>
+</section>
+
+<section id="discord">
+  <h2 class="section-title">Join Our Discord</h2>
+  <p style="text-align:center; margin-bottom:40px;">Connect with us for premium updates, scripts, and exclusive tools.</p>
+  
+  <!-- Discord Invite Card -->
+  <div class="links-grid">
+    <div class="link-card">
+      <h3>Join Our Server</h3>
+      <a href="https://discord.gg/PYjNCXmJZk" target="_blank">Click to Join</a>
+    </div>
+  </div>
+
+  <!-- Discord Widget Embed -->
+  <div style="margin-top:50px; text-align:center;">
+    <iframe src="https://discord.com/widget?id=1404198117640900678&theme=dark" width="350" height="500" allowtransparency="true" frameborder="0" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"></iframe>
+  </div>
+</section>
+
+<footer>
+&copy; 2025 Exotic Services. All rights reserved.
+</footer>
+
+<script>
+// Animate on scroll
+const animateElements = document.querySelectorAll('.service-card, .link-card');
+const observer = new IntersectionObserver(entries => {
+entries.forEach(entry => { if(entry.isIntersecting){entry.target.classList.add('animate');} });
+},{threshold:0.3});
+animateElements.forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>
