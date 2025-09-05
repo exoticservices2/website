@@ -1,153 +1,411 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head> 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Exotic Services | Premium Scripts & Bots</title>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
-<style>
-:root {
-    --main-color: #ff00ff;
-    --bg-color: #0d0d0d;
-    --card-bg: #1a1a1a;
-    --text-color: #fff;
-    --hover-color: #e600e6;
-}
-body {
-    margin:0;
-    font-family:'Roboto',sans-serif;
-    background: linear-gradient(120deg,#0d0d0d,#1a1a1a);
-    color: var(--text-color);
-    overflow-x:hidden;
-}
-header {
-    display:flex;
-    justify-content:space-between;
-    padding:20px 50px;
-    background-color: rgba(26,26,26,0.95);
-    align-items:center;
-    position: sticky;
-    top:0;
-    z-index:100;
-    backdrop-filter: blur(8px);
-}
-header h1 { color: var(--main-color); margin:0; font-size:1.8em;}
-nav a { color: var(--text-color); margin-left:20px; text-decoration:none; font-weight:bold; transition:0.2s;}
-nav a:hover { color: var(--hover-color); }
-.hero {
-    position:relative;
-    text-align:center;
-    padding:120px 20px;
-    background: url('https://cdn.discordapp.com/attachments/1404211689356005528/1413339875528147034/f3b0c2fc66033f818df972c2e394ec12.png?ex=68bb92d4&is=68ba4154&hm=7e2c9ae1ad18047ca61086c8836a051260c38eb1b59bd28de6092594134ccc14&') center/cover no-repeat;
-    overflow:hidden;
-}
-.hero::after {
-    content:'';
-    position:absolute;
-    top:0; left:0;
-    width:100%; height:100%;
-    background: rgba(0,0,0,0.6);
-}
-.hero h2, .hero p, .hero a { position: relative; z-index:1; opacity:0; transform: translateY(30px); animation: fadeInUp 1s forwards; }
-.hero h2 { font-size:3em; margin-bottom:20px; animation-delay:0.3s;}
-.hero p { font-size:1.2em; margin-bottom:30px; animation-delay:0.6s;}
-.hero a { animation-delay:0.9s;}
-@keyframes fadeInUp { to { opacity:1; transform:translateY(0);} }
-.btn {
-    display:inline-block;
-    background-color: var(--main-color);
-    padding:14px 32px;
-    border-radius:10px;
-    color:#fff;
-    text-decoration:none;
-    font-weight:bold;
-    transition:0.3s;
-}
-.btn:hover { background-color: var(--hover-color); transform:scale(1.05);}
-section { padding:80px 20px; max-width:1200px; margin:auto; }
-h2.section-title { text-align:center; color: var(--main-color); font-size:2.5em; margin-bottom:60px;}
-.services { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:40px; }
-.service-card { background-color: var(--card-bg); padding:30px; border-radius:15px; transition:transform 0.3s, box-shadow 0.3s; opacity:0; transform: translateY(40px); }
-.service-card h3 { color: var(--main-color); margin-bottom:15px; font-size:1.5em; }
-.service-card p { font-size:0.95em; color:#ccc; line-height:1.5em; }
-.service-card:hover { transform: scale(1.05); box-shadow:0 0 25px var(--main-color);}
-.links-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:25px; margin-top:40px;}
-.link-card { background-color: var(--card-bg); padding:25px; border-radius:15px; text-align:center; transition:0.3s; opacity:0; transform: translateY(40px);}
-.link-card a { text-decoration:none; color: var(--main-color); font-weight:bold; display:block; margin-top:12px; transition:0.2s;}
-.link-card:hover { transform: translateY(-5px); box-shadow:0 0 20px var(--main-color);}
-footer { background-color: var(--card-bg); text-align:center; padding:30px; font-size:0.9em; color:#777; margin-top:50px;}
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exotic Services | Premium Scripts & Bots</title>
+  <meta name="description" content="Premium scripts, bots and tools for Discord & Roblox. Join our community for exclusive tools, updates and support.">
 
-/* Scroll animation JS will add "animate" class */
-.animate { opacity:1 !important; transform:translateY(0) !important; transition: all 0.6s ease-out;}
-</style>
-</head>
-<body>
+  <!-- Open Graph / Social -->
+  <meta property="og:title" content="Exotic Services | Premium Scripts & Bots">
+  <meta property="og:description" content="Premium scripts, bots and tools for Discord & Roblox. Join our community for exclusive tools and updates.">
+  <meta property="og:image" content="https://cdn.discordapp.com/attachments/1404211689356005528/1413339875528147034/f3b0c2fc66033f818df972c2e394ec12.png?ex=68bb92d4&is=68ba4154&hm=7e2c9ae1ad18047ca61086c8836a051260c38eb1b59bd28de6092594134ccc14&">
+  <meta property="og:type" content="website">
 
-<header>
-<h1>Exotic Services</h1>
-<nav>
-<a href="#services">Services</a>
-<a href="#links">Links</a>
-<a href="#discord">Server</a>
-</nav>
-</header>
+  <!-- Theme & fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 
-<div class="hero">
-<h2>Premium Scripts & Bots</h2>
-<p>Level up your Discord & Roblox experience</p>
-<a href="#links" class="btn">Get Started</a>
-</div>
+  <style>
+    :root{
+      --accent: #ffd400; /* yellow */
+      --accent-strong: #ffbf00;
+      --bg: #000000;
+      --card: #0b0b0b;
+      --muted: #cfcfcf;
+      --text: #ffffff;
+      --radius: 12px;
+      --container: 1100px;
+    }
 
-<section id="services">
-<h2 class="section-title">Our Services</h2>
-<div class="services">
-<div class="service-card"> <h3>Scripts</h3><p>Safe and efficient scripts for Roblox and other platforms.</p></div>
-<div class="service-card"> <h3>Executors</h3><p>Run scripts on Windows, Mac, iOS, and Android seamlessly.</p></div>
-<div class="service-card"> <h3>Raid Bots</h3><p>Automated bots for Discord events and management without breaking rules.</p></div>
-<div class="service-card"> <h3>Premium Tools</h3><p>Exclusive tools for members with advanced features and updates.</p></div>
-</div>
-</section>
+    /* Light theme variables (overrides when data-theme="light") */
+    :root[data-theme='light']{
+      --bg: #f7f7fb;
+      --card: #ffffff;
+      --text: #0b0b0b;
+      --muted: #5b5b66;
+    }
 
-<section id="links">
-<h2 class="section-title">Useful Links</h2>
-<div class="links-grid">
-<div class="link-card"><h3>Join Our Discord</h3><a href="https://discord.gg/PYjNCXmJZk" target="_blank">Click Here</a></div>
-<div class="link-card"><h3>Get Scripts</h3><a href="https://discord.com/channels/1404198117640900678/1404391125103546438" target="_blank">Click Here</a></div>
-<div class="link-card"><h3>Executors</h3><a href="https://discord.com/channels/1404198117640900678/1405556582821007523" target="_blank">Click Here</a></div>
-<div class="link-card"><h3>Raid Bot Info</h3><a href="https://discord.com/oauth2/authorize?client_id=1404929259365076992" target="_blank">Click Here</a></div>
-</div>
-</section>
+    /* Base */
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Roboto,system-ui,-apple-system,Segoe UI,Arial;background:linear-gradient(120deg,var(--bg),#121212);color:var(--text);-webkit-font-smoothing:antialiased}
 
-<section id="discord">
-  <h2 class="section-title">Join Our Discord</h2>
-  <p style="text-align:center; margin-bottom:40px;">Connect with us for premium updates, scripts, and exclusive tools.</p>
+    /* Accessibility: skip link */
+    .skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+    .skip-link:focus{left:10px;top:10px;width:auto;height:auto;background:var(--accent);color:#fff;padding:8px 12px;border-radius:6px;z-index:9999}
+
+    header{position:sticky;top:0;z-index:120;background:rgba(20,20,20,0.55);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:space-between;padding:14px 20px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand h1{margin:0;font-size:1.25rem;color:var(--accent)}
+
+    nav{display:flex;gap:14px;align-items:center}
+    nav a{color:var(--text);text-decoration:none;font-weight:600;padding:8px;border-radius:8px}
+    nav a:hover, nav a:focus{outline:3px solid rgba(255,204,0,0.12);color:var(--accent-strong)}
+
+    /* hamburger */
+    .menu-btn{display:none;background:none;border:0;color:var(--text);font-size:1.2rem}
+
+    .container{max-width:var(--container);margin:0 auto;padding:0 20px}
+
+    .hero{
+      display:flex;align-items:center;gap:28px;padding:60px 0;min-height:360px;position:relative;overflow:hidden;border-bottom:1px solid rgba(255,255,255,0.03)
+    }
+
+    .hero-media{flex:1;min-height:220px;display:flex;align-items:center;justify-content:center}
+    .hero-media img{width:100%;height:100%;object-fit:cover;border-radius:14px;filter:contrast(0.95) saturate(1.05)}
+
+    .hero-content{flex:1;max-width:700px}
+    .eyebrow{display:inline-block;padding:6px 10px;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent-strong));color:#fff;font-weight:700;font-size:0.8rem}
+    .headline{font-size:2.1rem;margin:18px 0 12px}
+    .lead{color:var(--muted);line-height:1.6}
+    .cta-row{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap}
+
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:12px;text-decoration:none;font-weight:700;border:0;cursor:pointer}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent-strong));color:#fff}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--text)}
+
+    section{padding:54px 0}
+    .section-title{color:var(--accent);font-size:1.6rem;text-align:center;margin-bottom:28px}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+
+    .card{background:var(--card);padding:20px;border-radius:var(--radius);box-shadow:0 6px 18px rgba(0,0,0,0.35);transition:transform .28s ease, box-shadow .28s}
+    .card h3{margin:0 0 8px;color:var(--accent)}
+    .card p{margin:0;color:var(--muted)}
+    .card:focus-within, .card:hover{transform:translateY(-6px);box-shadow:0 18px 45px rgba(0,0,0,0.55)}
+
+    /* links grid small cards */
+    .link-card{text-align:center}
+    .link-card a{display:inline-block;margin-top:12px}
+
+    footer{padding:28px 0;text-align:center;color:var(--muted);border-top:1px solid rgba(255,255,255,0.03)}
+
+    /* Discord widget placeholder */
+    .discord-placeholder{display:flex;align-items:center;justify-content:center;height:420px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border-radius:12px}
+
+    /* Focus styles for accessibility */
+    :where(a,button){outline-color:transparent}
+    :where(a,button):focus{outline:3px solid rgba(255,204,0,0.14);outline-offset:3px}
+
+    /* Responsive */
+    @media(max-width:900px){
+      .hero{flex-direction:column;padding:36px 0}
+      .hero-media{order:2;min-height:180px}
+      .menu-btn{display:inline-flex}
+      nav{position:fixed;right:12px;top:64px;background:var(--card);padding:10px;border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,0.6);display:none;flex-direction:column}
+      nav.open{display:flex}
+    }
+
+    @media(prefers-reduced-motion:reduce){
+      *{animation:none!important;transition:none!important}
+    }
   
-  <!-- Discord Invite Card -->
-  <div class="links-grid">
-    <div class="link-card">
-      <h3>Join Our Server</h3>
-      <a href="https://discord.gg/PYjNCXmJZk" target="_blank">Click to Join</a>
+    .card-thumb{width:100%;height:140px;object-fit:cover;border-radius:10px;margin-bottom:12px;filter:contrast(0.95) saturate(1.05);}
+  
+    /* Hero overlay for improved contrast */
+    .hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.55),rgba(0,0,0,0.8));pointer-events:none;border-radius:0}
+
+    /* Feature badges under CTA */
+    .feature-list{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+    .feature{background:rgba(255,255,255,0.02);padding:8px 12px;border-radius:999px;font-weight:700;color:var(--muted);border:1px solid rgba(255,255,255,0.02);font-size:0.9rem}
+
+    /* Testimonials */
+    .testimonials{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+    .testimonial{background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);padding:16px;border-radius:12px}
+    .testimonial .avatar{width:48px;height:48px;border-radius:50%;object-fit:cover;margin-right:12px}
+
+    /* mobile menu adjustments (overrides) */
+    @media(max-width:900px){
+      #menuList{display:none;position:fixed;right:12px;top:64px;background:var(--card);padding:10px;border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,0.6);flex-direction:column;gap:10px}
+      #menuList.open{display:flex}
+    }
+
+    /* visible focus for keyboard users */
+    :focus-visible{outline:3px solid var(--accent-strong);outline-offset:3px}
+
+  </style>
+</head>
+<body data-theme="dark">
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="container" role="banner">
+    <div class="brand" aria-hidden="false">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+        <rect width="24" height="24" rx="6" fill="url(#g)"/>
+        <defs>
+          <linearGradient id="g" x1="0" x2="1">
+            <stop offset="0" stop-color="#ffd400"/>
+            <stop offset="1" stop-color="#ffbf00"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <h1>Exotic Services</h1>
     </div>
-  </div>
 
-  <!-- Discord Widget Embed -->
-  <div style="margin-top:50px; text-align:center;">
-    <iframe src="https://discord.com/widget?id=1404198117640900678&theme=dark" width="350" height="500" allowtransparency="true" frameborder="0" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"></iframe>
-  </div>
-</section>
+    <nav id="main-nav" aria-label="Main navigation">
+      <button class="menu-btn" id="menuToggle" aria-expanded="false" aria-controls="menuList">☰</button>
+      <div id="menuList" class="links" role="menu">
+        <a href="#services" role="menuitem">Services</a>
+        <a href="#links" role="menuitem">Links</a>
+        <a href="#discord" role="menuitem">Server</a>
+      </div>
+    </nav>
 
-<footer>
-&copy; 2025 Exotic Services. All rights reserved.
-</footer>
+    <div style="display:flex;gap:10px;align-items:center">
+      <button id="themeToggle" class="btn btn-ghost" aria-pressed="false" title="Toggle theme">Toggle theme</button>
+    </div>
+  </header>
 
-<script>
-// Animate on scroll
-const animateElements = document.querySelectorAll('.service-card, .link-card');
-const observer = new IntersectionObserver(entries => {
-entries.forEach(entry => { if(entry.isIntersecting){entry.target.classList.add('animate');} });
-},{threshold:0.3});
-animateElements.forEach(el=>observer.observe(el));
-</script>
+  <main id="main">
+    <section class="hero container" aria-labelledby="hero-title">
+      <div class="hero-media" aria-hidden="true">
+        <!-- Use a locally hosted / CDN image in production. This <img> is lazy-loaded for performance. -->
+        <img src="https://cdn.discordapp.com/attachments/1404211689356005528/1413339875528147034/f3b0c2fc66033f818df972c2e394ec12.png?ex=68bb92d4&is=68ba4154&hm=7e2c9ae1ad18047ca61086c8836a051260c38eb1b59bd28de6092594134ccc14&" alt="Decorative abstract background for Exotic Services" loading="lazy">
+      </div>
 
+      <div class="hero-content">
+        <span class="eyebrow">Premium</span>
+        <h2 id="hero-title" class="headline">Premium Scripts & Bots for Discord & Roblox</h2>
+        <p class="lead">Level up your community and game experience with secure scripts, multi-platform executors, and powerful Discord automation built for reliability and compliance.</p>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#links">Get Started</a>
+          <a class="btn btn-ghost" href="#services">See Services</a>
+        </div>
+
+        <div class="feature-list" aria-hidden="false">
+          <div class="feature">Secure</div>
+          <div class="feature">Cross-Platform</div>
+          <div class="feature">Priority Support</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="container" aria-labelledby="services-title">
+      <h3 id="services-title" class="section-title">Our Services</h3>
+
+      <div class="grid">
+        <article class="card" tabindex="0">
+          <img class="card-thumb" src="https://cdn.discordapp.com/attachments/1404211689356005528/1413339875528147034/f3b0c2fc66033f818df972c2e394ec12.png?ex=68bb92d4&is=68ba4154&hm=7e2c9ae1ad18047ca61086c8836a051260c38eb1b59bd28de6092594134ccc14&" alt="Scripts thumbnail" loading="lazy">
+          <h3>Scripts</h3>
+          <p>Safe, maintainable scripts for Roblox and other platforms — documented and updated regularly.</p>
+        </article>
+
+        <article class="card" tabindex="0">
+          <img class="card-thumb" src="https://cdn.discordapp.com/attachments/1404211689356005528/1413339875528147034/f3b0c2fc66033f818df972c2e394ec12.png?ex=68bb92d4&is=68ba4154&hm=7e2c9ae1ad18047ca61086c8836a051260c38eb1b59bd28de6092594134ccc14&" alt="Executors thumbnail" loading="lazy">
+          <h3>Executors</h3>
+          <p>Cross-platform executors that run on Windows, Mac, iOS and Android with clear install steps and safety notes.</p>
+        </article>
+
+        <article class="card" tabindex="0">
+          <img class="card-thumb" src="https://cdn.discordapp.com/attachments/1404211689356005528/1413339875528147034/f3b0c2fc66033f818df972c2e394ec12.png?ex=68bb92d4&is=68ba4154&hm=7e2c9ae1ad18047ca61086c8836a051260c38eb1b59bd28de6092594134ccc14&" alt="Raid bots thumbnail" loading="lazy">
+          <h3>Raid & Management Bots</h3>
+          <p>Powerful automation for events, moderation, and community management designed to respect platform rules.</p>
+        </article>
+
+        <article class="card" tabindex="0">
+          <img class="card-thumb" src="https://cdn.discordapp.com/attachments/1404211689356005528/1413339875528147034/f3b0c2fc66033f818df972c2e394ec12.png?ex=68bb92d4&is=68ba4154&hm=7e2c9ae1ad18047ca61086c8836a051260c38eb1b59bd28de6092594134ccc14&" alt="Premium tools thumbnail" loading="lazy">
+          <h3>Premium Tools</h3>
+          <p>Exclusive tools for active members — priority updates, support, and feature requests.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="testimonials" class="container" aria-labelledby="testimonials-title">
+      <h3 id="testimonials-title" class="section-title">What our members say</h3>
+      <div class="testimonials">
+        <div class="testimonial">
+          <div style="display:flex;align-items:center">
+            <img class="avatar" src="https://cdn.discordapp.com/avatars/1392964651213389885/c25c2c752ab2f91b1c5052230891b87e.png?size=4096" alt="Avatar of user A" loading="lazy">
+            <div>
+              <strong>Aura</strong>
+              <div style="color:var(--muted);font-size:0.9rem">Owner</div>
+            </div>
+          </div>
+          <p style="margin-top:12px;color:var(--muted)">"Top-notch scripts and prompt support — highly recommended."</p>
+        </div>
+
+        <div class="testimonial">
+          <div style="display:flex;align-items:center">
+            <img class="avatar" src="https://cdn.discordapp.com/avatars/980583226613579826/f7153d8747c9b95b0c0c3deeaa4369bb.png?size=4096" alt="Avatar of user B" loading="lazy">
+            <div>
+              <strong>Mrs.Bryant</strong>
+              <div style="color:var(--muted);font-size:0.9rem">Staff Manager</div>
+            </div>
+          </div>
+          <p style="margin-top:12px;color:var(--muted)">"Best Server for all the scripts and services you need!!"</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="links" class="container" aria-labelledby="links-title">
+      <h3 id="links-title" class="section-title">Useful Links</h3>
+      <div class="grid">
+        <div class="card link-card">
+          <h3>Join Our Discord</h3>
+          <a class="btn btn-primary" href="https://discord.gg/PYjNCXmJZk" target="_blank" rel="noopener">Join Server</a>
+        </div>
+
+        <div class="card link-card">
+          <h3>Get Scripts</h3>
+          <a class="btn btn-ghost" href="https://discord.com/channels/1404198117640900678/1404391125103546438" target="_blank" rel="noopener">Go to Channel</a>
+        </div>
+
+        <div class="card link-card">
+          <h3>Executors</h3>
+          <a class="btn btn-ghost" href="https://discord.com/channels/1404198117640900678/1405556582821007523" target="_blank" rel="noopener">Go to Channel</a>
+        </div>
+
+        <div class="card link-card">
+          <h3>Raid Bot Info</h3>
+          <a class="btn btn-ghost" href="https://discord.com/oauth2/authorize?client_id=1404929259365076992" target="_blank" rel="noopener">Invite Bot</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="discord" class="container" aria-labelledby="discord-title">
+      <h3 id="discord-title" class="section-title">Join Our Discord</h3>
+      <p style="text-align:center;color:var(--muted)">Connect with us for premium updates, scripts, and exclusive tools.</p>
+
+      <div style="margin-top:20px;display:grid;grid-template-columns:1fr;gap:16px">
+        <div class="card">
+          <h4 style="margin-top:0">Discord Widget</h4>
+          <p style="color:var(--muted)">To keep initial page load fast, the Discord widget is loaded on demand. Click the button to load it.</p>
+          <div style="margin-top:12px;display:flex;gap:10px;align-items:center">
+            <button id="loadDiscord" class="btn btn-primary">Load Discord Widget</button>
+            <a class="btn btn-ghost" href="https://discord.gg/PYjNCXmJZk" target="_blank" rel="noopener">Open Invite</a>
+          </div>
+
+          <div id="discordRoot" style="margin-top:16px"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer role="contentinfo" class="container">
+    <div>
+      <small>&copy; <span id="year">2025</span> Exotic Services. All rights reserved.</small>
+    </div>
+  </footer>
+
+  <script>
+    // Accessibility & Small JS enhancements
+    (function(){
+      const menuToggle = document.getElementById('menuToggle');
+      const menuList = document.getElementById('menuList');
+      const themeToggle = document.getElementById('themeToggle');
+      const body = document.body;
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+      // Menu toggle for mobile
+      if(menuToggle){
+        menuToggle.addEventListener('click', function(e){
+          e.stopPropagation();
+          const expanded = this.getAttribute('aria-expanded') === 'true';
+          this.setAttribute('aria-expanded', String(!expanded));
+          menuList.classList.toggle('open');
+        });
+
+        // close menu when clicking outside
+        document.addEventListener('click', (e) => {
+          if(menuList.classList.contains('open') && !menuList.contains(e.target) && e.target !== menuToggle){
+            menuList.classList.remove('open');
+            menuToggle.setAttribute('aria-expanded','false');
+          }
+        });
+      }
+
+      // Theme toggle (simple light/dark stored in localStorage)
+      const savedTheme = localStorage.getItem('theme');
+      if(savedTheme){
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        themeToggle.setAttribute('aria-pressed', savedTheme === 'light');
+      } else if(prefersDark){
+        document.documentElement.setAttribute('data-theme','dark');
+      }
+
+      themeToggle.addEventListener('click', function(){
+        const current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+        const next = current === 'light' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+        this.setAttribute('aria-pressed', next === 'light');
+      });
+
+      // Load Discord widget on demand
+      const loadBtn = document.getElementById('loadDiscord');
+      if(loadBtn){
+        loadBtn.addEventListener('click', async function(){
+          const root = document.getElementById('discordRoot');
+          if(root.innerHTML.trim() !== '') return;
+          this.disabled = true;
+          const original = this.textContent;
+          this.textContent = 'Loading...';
+          try{
+            const iframe = document.createElement('iframe');
+            iframe.src = 'https://discord.com/widget?id=1404198117640900678&theme=dark';
+            iframe.width = '100%';
+            iframe.height = '420';
+            iframe.allowTransparency = true;
+            iframe.frameBorder = '0';
+            iframe.sandbox = 'allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts';
+            iframe.title = 'Discord widget for Exotic Services';
+            iframe.loading = 'lazy';
+            root.appendChild(iframe);
+            this.textContent = 'Loaded';
+          }catch(e){
+            console.error(e);
+            this.textContent = 'Load failed';
+            this.disabled = false;
+          }
+        });
+      }
+
+      // Reveal animations using IntersectionObserver (respects reduced motion)
+      if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches === false){
+        const reveal = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if(entry.isIntersecting){
+              entry.target.style.transform = 'translateY(0)';
+              entry.target.style.opacity = '1';
+              obs.unobserve(entry.target);
+            }
+          });
+        }, {threshold: 0.15});
+
+        document.querySelectorAll('.card').forEach((el, i) => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(18px)';
+          el.style.transition = 'opacity .6s ease, transform .6s ease';
+          reveal.observe(el);
+        });
+      }
+
+      // Set current year in footer
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // Improve keyboard focus for cards
+      document.querySelectorAll('.card').forEach(c => {
+        c.addEventListener('keydown', e => {
+          if(e.key === 'Enter' || e.key === ' '){
+            const link = c.querySelector('a');
+            if(link) link.click();
+          }
+        });
+      });
+
+    })();
+  </script>
 </body>
 </html>
