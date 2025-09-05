@@ -6,18 +6,18 @@
   <title>Exotic Services | Premium Scripts & Bot</title>
   <meta name="description" content="Premium scripts, bots and tools for Discord & Roblox. Join our community for exclusive tools, updates and support.">
 
-  <!-- Open Graph / Social -->
+
   <meta property="og:title" content="Exotic Services | Premium Scripts & Bot">
   <meta property="og:description" content="Premium scripts, bots and tools for Discord & Roblox. Join our community for exclusive tools and updates.">
   <meta property="og:image" content="https://cdn.discordapp.com/attachments/1404211689356005528/1413339875528147034/f3b0c2fc66033f818df972c2e394ec12.png?ex=68bb92d4&is=68ba4154&hm=7e2c9ae1ad18047ca61086c8836a051260c38eb1b59bd28de6092594134ccc14&">
   <meta property="og:type" content="website">
 
-  <!-- Theme & fonts -->
+
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 
   <style>
     :root{
-      --accent: #ffd400; /* yellow */
+      --accent: #ffd400; 
       --accent-strong: #ffbf00;
       --bg: #000000;
       --card: #0b0b0b;
@@ -27,7 +27,7 @@
       --container: 1100px;
     }
 
-    /* Light theme variables (overrides when data-theme="light") */
+   
     :root[data-theme='light']{
       --bg: #f7f7fb;
       --card: #ffffff;
@@ -35,12 +35,12 @@
       --muted: #5b5b66;
     }
 
-    /* Base */
+ 
     *{box-sizing:border-box}
     html{scroll-behavior:smooth}
     body{margin:0;font-family:Roboto,system-ui,-apple-system,Segoe UI,Arial;background:linear-gradient(120deg,var(--bg),#121212);color:var(--text);-webkit-font-smoothing:antialiased}
 
-    /* Accessibility: skip link */
+ 
     .skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
     .skip-link:focus{left:10px;top:10px;width:auto;height:auto;background:var(--accent);color:#fff;padding:8px 12px;border-radius:6px;z-index:9999}
 
@@ -52,7 +52,7 @@
     nav a{color:var(--text);text-decoration:none;font-weight:600;padding:8px;border-radius:8px}
     nav a:hover, nav a:focus{outline:3px solid rgba(255,204,0,0.12);color:var(--accent-strong)}
 
-    /* hamburger */
+
     .menu-btn{display:none;background:none;border:0;color:var(--text);font-size:1.2rem}
 
     .container{max-width:var(--container);margin:0 auto;padding:0 20px}
@@ -84,20 +84,19 @@
     .card p{margin:0;color:var(--muted)}
     .card:focus-within, .card:hover{transform:translateY(-6px);box-shadow:0 18px 45px rgba(0,0,0,0.55)}
 
-    /* links grid small cards */
     .link-card{text-align:center}
     .link-card a{display:inline-block;margin-top:12px}
 
     footer{padding:28px 0;text-align:center;color:var(--muted);border-top:1px solid rgba(255,255,255,0.03)}
 
-    /* Discord widget placeholder */
+
     .discord-placeholder{display:flex;align-items:center;justify-content:center;height:420px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border-radius:12px}
 
-    /* Focus styles for accessibility */
+
     :where(a,button){outline-color:transparent}
     :where(a,button):focus{outline:3px solid rgba(255,204,0,0.14);outline-offset:3px}
 
-    /* Responsive */
+
     @media(max-width:900px){
       .hero{flex-direction:column;padding:36px 0}
       .hero-media{order:2;min-height:180px}
@@ -112,25 +111,24 @@
   
     .card-thumb{width:100%;height:140px;object-fit:cover;border-radius:10px;margin-bottom:12px;filter:contrast(0.95) saturate(1.05);}
   
-    /* Hero overlay for improved contrast */
+
     .hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.55),rgba(0,0,0,0.8));pointer-events:none;border-radius:0}
 
-    /* Feature badges under CTA */
+
     .feature-list{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
     .feature{background:rgba(255,255,255,0.02);padding:8px 12px;border-radius:999px;font-weight:700;color:var(--muted);border:1px solid rgba(255,255,255,0.02);font-size:0.9rem}
 
-    /* Testimonials */
+
     .testimonials{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
     .testimonial{background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);padding:16px;border-radius:12px}
     .testimonial .avatar{width:48px;height:48px;border-radius:50%;object-fit:cover;margin-right:12px}
 
-    /* mobile menu adjustments (overrides) */
+ 
     @media(max-width:900px){
       #menuList{display:none;position:fixed;right:12px;top:64px;background:var(--card);padding:10px;border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,0.6);flex-direction:column;gap:10px}
       #menuList.open{display:flex}
     }
 
-    /* visible focus for keyboard users */
     :focus-visible{outline:3px solid var(--accent-strong);outline-offset:3px}
 
   </style>
@@ -169,7 +167,7 @@
   <main id="main">
     <section class="hero container" aria-labelledby="hero-title">
       <div class="hero-media" aria-hidden="true">
-        <!-- Use a locally hosted / CDN image in production. This <img> is lazy-loaded for performance. -->
+
         <img src="https://cdn.discordapp.com/attachments/1404211689356005528/1413339875528147034/f3b0c2fc66033f818df972c2e394ec12.png?ex=68bb92d4&is=68ba4154&hm=7e2c9ae1ad18047ca61086c8836a051260c38eb1b59bd28de6092594134ccc14&" alt="Decorative abstract background for Exotic Services" loading="lazy">
       </div>
 
@@ -300,7 +298,7 @@
   </footer>
 
   <script>
-    // Accessibility & Small JS enhancements
+
     (function(){
       const menuToggle = document.getElementById('menuToggle');
       const menuList = document.getElementById('menuList');
@@ -308,7 +306,7 @@
       const body = document.body;
       const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
 
-      // Menu toggle for mobile
+
       if(menuToggle){
         menuToggle.addEventListener('click', function(e){
           e.stopPropagation();
@@ -317,7 +315,7 @@
           menuList.classList.toggle('open');
         });
 
-        // close menu when clicking outside
+
         document.addEventListener('click', (e) => {
           if(menuList.classList.contains('open') && !menuList.contains(e.target) && e.target !== menuToggle){
             menuList.classList.remove('open');
@@ -326,7 +324,7 @@
         });
       }
 
-      // Theme toggle (simple light/dark stored in localStorage)
+
       const savedTheme = localStorage.getItem('theme');
       if(savedTheme){
         document.documentElement.setAttribute('data-theme', savedTheme);
@@ -343,7 +341,7 @@
         this.setAttribute('aria-pressed', next === 'light');
       });
 
-      // Load Discord widget on demand
+
       const loadBtn = document.getElementById('loadDiscord');
       if(loadBtn){
         loadBtn.addEventListener('click', async function(){
@@ -372,7 +370,7 @@
         });
       }
 
-      // Reveal animations using IntersectionObserver (respects reduced motion)
+
       if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches === false){
         const reveal = new IntersectionObserver((entries, obs) => {
           entries.forEach(entry => {
@@ -392,10 +390,10 @@
         });
       }
 
-      // Set current year in footer
+
       document.getElementById('year').textContent = new Date().getFullYear();
 
-      // Improve keyboard focus for cards
+
       document.querySelectorAll('.card').forEach(c => {
         c.addEventListener('keydown', e => {
           if(e.key === 'Enter' || e.key === ' '){
@@ -409,4 +407,5 @@
   </script>
 </body>
 </html>
+
 
