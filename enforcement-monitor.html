@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Roblox Enforcement Activity Monitor</title>
+  <style>
+    /* ====== Dark Theme & Layout ====== */
+    :root{
+      --bg:#0b0f14;
+      --card:#0f1720;
+      --muted:#9aa4b2;
+      --glass: rgba(255,255,255,0.03);
+      --accent: #6ee7b7;
+      --low:#28c76f;
+      --med:#f0b429;
+      --high:#ff6b6b;
+      --mono: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+    html,body{
+      height:100%;
+      margin:0;
+      background:linear-gradient(180deg, #071018 0%, #06111a 100%);
+      color:#e6eef6;
+      font-family:var(--mono);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:32px;
+      box-sizing:border-box;
+    }
+    .wrap{
+      max-width:980px;
+      margin:0 auto;
+      display:grid;
+      grid-template-columns: 1fr 340px;
+      gap:20px;
+      align-items:start;
+    }
+    header{
+      grid-column:1 / -1;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:4px;
+    }
+    h1{
+      font-size:20px;
+      margin:0;
+      letter-spacing:0.2px;
+    }
+    .sub{
+      color:var(--muted);
+      font-size:13px;
+    }
+    /* ====== Card styling ====== */
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02));
+      border-radius:12px;
+      padding:18px;
+      box-shadow: 0 6px 20px rgba(2,6,23,0.6);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .main-card{
+      min-height:260px;
+    }
+    .status-row{
+      display:flex;
+      align-items:center;
+      gap:16px;
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:8px 14px;
+      border-radius:999px;
+      color:#051016;
+      font-weight:700;
+      min-width:120px;
+      justify-content:center;
+    }
+    .badge .dot{
+      width:12px;height:12px;border-radius:50%;
+      box-shadow:0 0 8px rgba(0,0,0,0.6) inset;
+    }
+    .score{
+      font-size:36px;
+      font-weight:700;
+      line-height:1;
+      margin:0;
+      letter-spacing:0.5px;
+    }
+    .confidence{
+      color:var(--muted);
+      font-size:13px;
+    }
+    .logs{
+      margin-top:14px;
+      font-size:13px;
+      color:var(--muted);
+      max-height:180px;
+      overflow:auto;
+      padding-right:8px;
+    }
+    .logs p{ margin:8px 0; line-height:1.4; }
+    .signal-grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+      margin-top:12px;
+    }
+    .signal{
+      background:var(--glass);
+      border-radius:8px;
+      padding:10px;
+      color:var(--muted);
+      font-size:13px;
+    }
+    .signal b{ color:#e6eef6; }
+    button.btn{
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.06);
+      color:var(--accent);
+      padding:10px 12px;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:600;
+    }
+    button.btn:active{ transform:translateY(1px); }
+    /* ====== Right column ====== */
+    .right{
+      position:relative;
+    }
+    .notice{
+      background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(0,0,0,0.02));
+      color:var(--muted);
+      padding:12px;
+      border-radius:10px;
+      font-size:13px;
+      margin-bottom:12px;
+      border:1px solid rgba(255,255,255,0.02);
+    }
+    .legend{
+      display:flex;
+      gap:8px;
+      margin-top:12px;
+      align-items:center;
+      font-size:13px;
+      color:var(--muted);
+    }
+    .legend .pill{
+      width:12px;height:12px;border-radius:4px;display:inline-block;
+    }
+    .footer{
+      margin-top:18px;color:var(--muted);font-size:13px;
+    }
+    .muted-small{ color:var(--muted); font-size:12px; }
+    /* ====== Small helpers ====== */
+    .muted{ color:var(--muted); }
+    .spaced{ margin-top:12px; }
+    /* responsive */
+    @media (max-width:880px){
+      .wrap{ grid-template-columns:1fr; padding:18px; }
+      .right{ order:2; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" role="main">
+    <header>
+      <div>
+        <h1>Roblox Enforcement Activity Monitor</h1>
+        <div class="sub">Public trend analysis only — <strong>NOT</strong> a ban predictor</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <button id="refreshBtn" class="btn" title="Run a new simulated analysis">🔁 Refresh Analysis</button>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+          <div style="display:flex;gap:10px;align-items:center;">
+            <div class="muted-small">Last updated: <span id="lastUpdated">—</span></div>
+            <div class="muted-small">Data source: <span id="dataSource">Live (real)</span></div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)"><input id="liveToggle" type="checkbox" checked> Use live data</label>
+            <div class="muted-small">Auto-refresh: <span id="autoRefreshIndicator">On (5m)</span></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Left / Main -->
+    <section class="card main-card" aria-labelledby="status-heading">
+      <div class="status-row">
+        <div>
+          <div id="statusBadge" class="badge" aria-live="polite" aria-atomic="true">
+            <span class="dot" id="statusDot" style="background:var(--low)"></span>
+            <span id="statusText">LOW</span>
+          </div>
+        </div>
+
+        <div style="flex:1">
+          <p class="muted">Combined trend score</p>
+          <div style="display:flex;align-items:end;gap:18px">
+            <div>
+              <div class="score" id="scoreValue">0</div>
+              <div class="confidence" id="confidenceValue">Confidence: 0%</div>
+            </div>
+            <div style="flex:1">
+              <div class="signal-grid">
+                <div class="signal">
+                  <div class="muted">Reddit complaint spike</div>
+                  <div style="font-weight:700;font-size:16px" id="redditValue">0 / 100</div>
+                </div>
+                <div class="signal">
+                  <div class="muted">Official Roblox update</div>
+                  <div style="font-weight:700;font-size:16px" id="updateValue">No</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="spaced logs" id="logList" aria-live="polite" aria-atomic="true">
+        <!-- generated logs -->
+      </div>
+
+      <div class="spaced">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+          <div class="muted-small"><strong>Score History</strong> <span id="historyCount" class="muted-small">(last 12)</span></div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button id="clearHistoryBtn" class="btn" title="Clear history">Clear</button>
+          </div>
+        </div>
+        <div class="card" style="padding:12px;">
+          <canvas id="historyChart" width="640" height="180" style="width:100%;height:160px;display:block"></canvas>
+          <div id="chartTooltip" style="position:absolute;display:none;pointer-events:none;background:rgba(0,0,0,0.8);color:#fff;padding:8px;border-radius:6px;font-size:12px;transform:translate(-50%, -120%);white-space:nowrap;z-index:10"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right column -->
+    <aside class="right">
+      <div class="card">
+        <div class="notice">
+          <strong>Important:</strong>
+          <div style="margin-top:8px">
+            This tool fetches live public signals (Reddit, Roblox status) when "Use live data" is enabled. It is <strong>not</strong> a ban predictor — use responsibly and respect service terms.
+          </div>
+        </div>
+
+        <div class="muted-small"><strong>How score is calculated</strong></div>
+        <div class="muted" style="margin-top:8px">
+          - Reddit spike (0–100) — weighted 70%<br>
+          - Official Roblox update (true) — +30 points<br>
+          - Final score capped at 100
+        </div>
+
+        <div class="legend spaced">
+          <div style="display:flex;gap:8px;align-items:center">
+            <span class="pill" style="background:var(--low)"></span><span class="muted">LOW (0–34)</span>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;margin-left:8px">
+            <span class="pill" style="background:var(--med)"></span><span class="muted">MEDIUM (35–69)</span>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;margin-left:8px">
+            <span class="pill" style="background:var(--high)"></span><span class="muted">HIGH (70–100)</span>
+          </div>
+        </div>
+
+        <div class="footer">
+          <div class="muted-small">Uses live public sources when enabled • Not a ban predictor</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    // Roblox Enforcement Activity Monitor (single file)
+    // - Simulates two public signals:
+    //   * redditSpike: 0 - 100
+    //   * officialUpdate: boolean
+    // - Score calculation: round(redditSpike * 0.7 + (officialUpdate ? 30 : 0))
+    // - LOW: 0-34  (green), MEDIUM: 35-69 (yellow), HIGH: 70-100 (red)
+    // - Confidence is a derived percentage (sample heuristic)
+    // - Uses live public sources when enabled (fetches Reddit and Roblox status); otherwise simulates sample data
+
+    const refreshBtn = document.getElementById('refreshBtn');
+    const scoreValue = document.getElementById('scoreValue');
+    const confidenceValue = document.getElementById('confidenceValue');
+    const redditValue = document.getElementById('redditValue');
+    const updateValue = document.getElementById('updateValue');
+    const statusText = document.getElementById('statusText');
+    const statusDot = document.getElementById('statusDot');
+    const statusBadge = document.getElementById('statusBadge');
+    const logList = document.getElementById('logList');
+    const lastUpdated = document.getElementById('lastUpdated');
+const liveToggle = document.getElementById('liveToggle');
+const dataSourceEl = document.getElementById('dataSource');
+
+// Determine API base (when opened via file://, fall back to localhost:3000)
+function getApiBase(){
+  try{ if(location && location.origin && location.origin.indexOf('http') === 0) return location.origin; }catch(e){}
+  return 'http://localhost:3000';
+}
+
+
+    function simulateSignals() {
+      // Simulate values (fake/sample data)
+      const redditSpike = Math.floor(Math.random() * 101); // 0..100
+      // 25% chance of official update
+      const officialUpdate = Math.random() < 0.25;
+
+      return { redditSpike, officialUpdate };
+    }
+
+    function computeScore({ redditSpike, officialUpdate }) {
+      // Weighted combination with simple heuristics
+      // Ensure result is 0..100
+      const raw = Math.round(redditSpike * 0.7 + (officialUpdate ? 30 : 0));
+      return Math.max(0, Math.min(100, raw));
+    }
+
+    function computeConfidence({ redditSpike, officialUpdate }, score) {
+      // Heuristic: more Reddit signal and an official update increases confidence
+      // Keep within 10..100 range
+      let c = Math.round(30 + redditSpike * 0.5 + (officialUpdate ? 20 : 0));
+      c = Math.max(10, Math.min(100, c));
+      // Slightly boost confidence when score is extreme (very high or very low)
+      if (score >= 85 || score <= 15) c = Math.min(100, c + 6);
+      return c;
+    }
+
+    function getLevel(score) {
+      if (score <= 34) return 'LOW';
+      if (score <= 69) return 'MEDIUM';
+      return 'HIGH';
+    }
+
+    function updateUI({ redditSpike, officialUpdate, score, confidence }){
+      // Update primary values
+      scoreValue.textContent = score;
+      confidenceValue.textContent = `Confidence: ${confidence}%`;
+      redditValue.textContent = `${redditSpike} / 100`;
+      updateValue.textContent = officialUpdate ? 'Yes' : 'No';
+
+      // Status level
+      const level = getLevel(score);
+      statusText.textContent = level;
+
+      // Color mapping
+      const color = level === 'LOW' ? getComputedStyle(document.documentElement).getPropertyValue('--low').trim()
+                   : level === 'MEDIUM' ? getComputedStyle(document.documentElement).getPropertyValue('--med').trim()
+                   : getComputedStyle(document.documentElement).getPropertyValue('--high').trim();
+
+      statusDot.style.background = color;
+      statusBadge.style.background = tinyAlpha(color, 0.12);
+      statusBadge.style.color = (level === 'LOW' ? '#051016' : '#051016'); // dark text
+    }
+
+    function tinyAlpha(hex, alpha){
+      // Convert simple hex like #rrggbb to rgba string with alpha
+      const h = hex.replace('#','');
+      const r = parseInt(h.substring(0,2),16);
+      const g = parseInt(h.substring(2,4),16);
+      const b = parseInt(h.substring(4,6),16);
+      return `rgba(${r},${g},${b},${alpha})`;
+    }
+
+    function renderLogs({ redditSpike, officialUpdate, score, confidence }, meta) {
+      // Clear logs and append reasoned explanatory items
+      logList.innerHTML = '';
+
+      const now = new Date();
+      const time = now.toLocaleString();
+
+      // Primary explanation entries
+      const lines = [];
+
+      if(meta && meta.fetchError){
+        lines.push(`<p style="color:var(--med)"><strong>Live fetch failed:</strong> ${meta.fetchError}</p>`);
+      }
+
+      if(meta && meta.serverInfo){
+        lines.push(`<p style="color:var(--muted)"><small>Server: ${meta.serverInfo}</small></p>`);
+      }
+
+      lines.push(`<p><strong>[${time}]</strong> Combined score is <strong>${score}</strong> (0–100).</p>`);
+      lines.push(`<p>• Reddit complaint spike: <strong>${redditSpike}/100</strong> — contributes <strong>${Math.round(redditSpike * 0.7)}</strong> points.</p>`);
+      lines.push(`<p>• Official Roblox update: <strong>${officialUpdate ? 'Detected (+30 pts)' : 'None'}</strong>.</p>`);
+
+      // Short interpretation
+      const level = getLevel(score);
+      if (level === 'LOW') {
+        lines.push(`<p>Interpretation: Trend signals are low; public complaints are limited and no official update was found.</p>`);
+      } else if (level === 'MEDIUM') {
+        lines.push(`<p>Interpretation: Medium activity — watch public channels and official posts for changes.</p>`);
+      } else {
+        lines.push(`<p>Interpretation: High activity detected; consider monitoring for further official statements and sustained social spikes.</p>`);
+      }
+
+      lines.push(`<p><em>Confidence</em>: ${confidence}% — higher when spikes and official updates align.</p>`);
+
+      logList.innerHTML = lines.join('\n');
+    }
+
+    function setLastUpdated(){
+      lastUpdated.textContent = new Date().toLocaleString();
+    }
+
+    // --- History & Chart configuration ---
+    const HISTORY_KEY = 're_monitor_history_v1';
+    const MAX_HISTORY = 12; // number of past samples to keep
+    const AUTO_REFRESH_MS = 5 * 60 * 1000; // 5 minutes
+
+    // Elements related to history/chart
+    const historyChart = document.getElementById('historyChart');
+    const chartTooltip = document.getElementById('chartTooltip');
+    const clearHistoryBtn = document.getElementById('clearHistoryBtn');
+    const historyCount = document.getElementById('historyCount');
+    const ctx = historyChart.getContext('2d');
+
+    function generateInitialHistory(){
+      const arr = [];
+      const now = Date.now();
+      // create MAX_HISTORY entries spaced 5 minutes apart in the past
+      for(let i = MAX_HISTORY - 1; i >= 0; i--){
+        const ts = new Date(now - i * 5 * 60 * 1000).toISOString();
+        const signals = simulateSignals();
+        const score = computeScore(signals);
+        const confidence = computeConfidence(signals, score);
+        arr.push({ ts, score, redditSpike: signals.redditSpike, officialUpdate: signals.officialUpdate, confidence });
+      }
+      return arr;
+    }
+
+    function loadHistory(){
+      try{
+        const raw = localStorage.getItem(HISTORY_KEY);
+        if(!raw) return generateInitialHistory();
+        const parsed = JSON.parse(raw);
+        if(!Array.isArray(parsed)) return generateInitialHistory();
+        return parsed.slice(-MAX_HISTORY);
+      }catch(e){
+        return generateInitialHistory();
+      }
+    }
+
+    function saveHistory(arr){
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(arr.slice(-MAX_HISTORY)));
+    }
+
+    let history = loadHistory();
+    historyCount.textContent = `(last ${MAX_HISTORY})`;
+
+    function addToHistory(item){
+      history.push(item);
+      if(history.length > MAX_HISTORY) history = history.slice(history.length - MAX_HISTORY);
+      saveHistory(history);
+      renderChart(true);
+    }
+
+    clearHistoryBtn.addEventListener('click', ()=>{
+      history = generateInitialHistory();
+      saveHistory(history);
+      renderChart(true);
+    });
+
+    // --- Charting (animated canvas drawing) ---
+    function renderChart(animate = false){
+      if(!history || history.length === 0) return;
+      const w = historyChart.width = Math.floor(historyChart.clientWidth * (window.devicePixelRatio || 1));
+      const h = historyChart.height = Math.floor(historyChart.clientHeight * (window.devicePixelRatio || 1));
+      ctx.clearRect(0,0,w,h);
+
+      // padding
+      const pad = {left:32 * (window.devicePixelRatio || 1), right:12 * (window.devicePixelRatio || 1), top:12 * (window.devicePixelRatio || 1), bottom:28 * (window.devicePixelRatio || 1)};
+
+      // compute points
+      const scores = history.map(it => it.score);
+      const minY = 0;
+      const maxY = 100;
+      const plotW = w - pad.left - pad.right;
+      const plotH = h - pad.top - pad.bottom;
+      const points = history.map((it, i)=>{
+        const x = pad.left + (plotW * i) / (history.length - 1 || 1);
+        const y = pad.top + plotH * (1 - (it.score - minY) / (maxY - minY));
+        return { x, y, score: it.score, ts: it.ts };
+      });
+
+      // draw grid
+      ctx.strokeStyle = 'rgba(255,255,255,0.04)';
+      ctx.lineWidth = Math.max(1, (window.devicePixelRatio || 1));
+      ctx.beginPath();
+      for(let i=0;i<=4;i++){
+        const gy = pad.top + (plotH * i) / 4;
+        ctx.moveTo(pad.left, gy);
+        ctx.lineTo(w - pad.right, gy);
+      }
+      ctx.stroke();
+
+      // draw labels on left (0..100 every 25)
+      ctx.fillStyle = 'rgba(230,238,246,0.75)';
+      ctx.font = `${12 * (window.devicePixelRatio || 1)}px sans-serif`;
+      ctx.textAlign = 'left';
+      for(let i=0;i<=4;i++){
+        const val = (100 - i * 25);
+        const gy = pad.top + (plotH * i) / 4 + 4 * (window.devicePixelRatio || 1);
+        ctx.fillText(`${val}`, 4 * (window.devicePixelRatio || 1), gy);
+      }
+
+      // helper to draw up to a progress (0..1)
+      function drawProgress(p){
+        // filled area
+        ctx.beginPath();
+        for(let i=0;i<points.length;i++){
+          const pt = points[i];
+          if(i===0) ctx.moveTo(pt.x, pt.y);
+          else {
+            // if beyond progress limit, draw partial
+            const segIndex = i - 1;
+            const segCount = points.length - 1;
+            const segProgress = segCount === 0 ? 1 : Math.max(0, Math.min(1, (p * segCount) - segIndex));
+            if(segProgress <= 0) break;
+            const prev = points[i-1];
+            const dx = pt.x - prev.x;
+            const dy = pt.y - prev.y;
+            const cx = prev.x + dx * (segProgress);
+            const cy = prev.y + dy * (segProgress);
+            ctx.lineTo(cx, cy);
+            if(segProgress < 1) break;
+          }
+        }
+        // complete polygon for fill
+        const last = points[Math.max(0, Math.floor((points.length-1) * p))];
+        ctx.lineTo(pad.left + plotW * Math.max(0,p) , pad.top + plotH + 2);
+        ctx.lineTo(pad.left, pad.top + plotH + 2);
+        ctx.closePath();
+
+        // fill gradient
+        const g = ctx.createLinearGradient(0, pad.top, 0, pad.top + plotH);
+        g.addColorStop(0, 'rgba(110,231,183,0.12)');
+        g.addColorStop(1, 'rgba(110,231,183,0.02)');
+        ctx.fillStyle = g;
+        ctx.fill();
+
+        // draw stroke line
+        ctx.beginPath();
+        for(let i=0;i<points.length;i++){
+          const pt = points[i];
+          if(i===0) ctx.moveTo(pt.x, pt.y);
+          else {
+            const segIndex = i - 1;
+            const segCount = points.length - 1;
+            const segProgress = segCount === 0 ? 1 : Math.max(0, Math.min(1, (p * segCount) - segIndex));
+            if(segProgress <= 0) break;
+            const prev = points[i-1];
+            const dx = pt.x - prev.x;
+            const dy = pt.y - prev.y;
+            const cx = prev.x + dx * (segProgress);
+            const cy = prev.y + dy * (segProgress);
+            ctx.lineTo(cx, cy);
+            if(segProgress < 1) break;
+          }
+        }
+        ctx.strokeStyle = 'rgba(110,231,183,1)';
+        ctx.lineWidth = 2 * (window.devicePixelRatio || 1);
+        ctx.stroke();
+
+        // draw dots for fully drawn points
+        const fullIdx = Math.floor((points.length - 1) * p + 0.0001);
+        for(let i=0;i<=fullIdx;i++){
+          const pt = points[i];
+          ctx.beginPath();
+          ctx.fillStyle = 'rgba(0,0,0,0.6)';
+          ctx.arc(pt.x, pt.y, 3 * (window.devicePixelRatio || 1), 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.fillStyle = 'rgba(110,231,183,1)';
+          ctx.arc(pt.x, pt.y, 2 * (window.devicePixelRatio || 1), 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      if(animate){
+        const duration = 600;
+        const start = performance.now();
+        requestAnimationFrame(function animateFrame(now){
+          const t = Math.min(1, (now - start) / duration);
+          ctx.clearRect(0,0,w,h);
+          // redraw grid & labels
+          ctx.fillStyle = 'rgba(230,238,246,0.75)';
+          ctx.font = `${12 * (window.devicePixelRatio || 1)}px sans-serif`;
+          // grid
+          ctx.strokeStyle = 'rgba(255,255,255,0.04)'; ctx.lineWidth = Math.max(1, (window.devicePixelRatio || 1));
+          ctx.beginPath();
+          for(let i=0;i<=4;i++){ const gy = pad.top + (plotH * i) / 4; ctx.moveTo(pad.left, gy); ctx.lineTo(w - pad.right, gy);} ctx.stroke();
+          for(let i=0;i<=4;i++){ const val = (100 - i * 25); const gy = pad.top + (plotH * i) / 4 + 4 * (window.devicePixelRatio || 1); ctx.fillText(`${val}`, 4 * (window.devicePixelRatio || 1), gy); }
+
+          drawProgress(t);
+          if(t < 1) requestAnimationFrame(animateFrame);
+        });
+      } else {
+        drawProgress(1);
+      }
+
+      // tooltip handling
+      historyChart.onmousemove = function(ev){
+        const rect = historyChart.getBoundingClientRect();
+        const mx = (ev.clientX - rect.left) * (window.devicePixelRatio || 1);
+        let nearest = null; let minDist = Infinity;
+        for(const pt of points){
+          const d = Math.abs(pt.x - mx);
+          if(d < minDist){ minDist = d; nearest = pt; }
+        }
+        if(nearest && minDist < 48 * (window.devicePixelRatio || 1)){
+          chartTooltip.style.display = 'block';
+          const leftPx = rect.left + (nearest.x / (window.devicePixelRatio || 1));
+          const topPx = rect.top + (nearest.y / (window.devicePixelRatio || 1)) - 8;
+          chartTooltip.style.left = leftPx + 'px';
+          chartTooltip.style.top = topPx + 'px';
+          const dt = new Date(nearest.ts).toLocaleTimeString();
+          chartTooltip.innerHTML = `<strong>${nearest.score}</strong> — ${dt}`;
+        } else {
+          chartTooltip.style.display = 'none';
+        }
+      };
+
+      historyChart.onmouseleave = function(){ chartTooltip.style.display = 'none'; };
+    }
+
+    // --- Live fetch helper ---
+    async function fetchLiveSignals(){
+      const base = getApiBase();
+      const url = base + '/api/signals?ts=' + Date.now();
+      const controller = new AbortController();
+      const timeout = setTimeout(()=> controller.abort(), 8000);
+      try{
+        const res = await fetch(url, { signal: controller.signal });
+        clearTimeout(timeout);
+        if(!res.ok) throw new Error(res.status + ' ' + res.statusText);
+        const j = await res.json();
+        return j;
+      }catch(err){
+        clearTimeout(timeout);
+        throw err;
+      }
+    }
+
+    // --- Run / append to history ---
+    async function runAnalysis(){
+      let signals;
+      let meta = {};
+
+      if(liveToggle && liveToggle.checked){
+        dataSourceEl.textContent = 'Live (fetching…)';
+        try{
+          const live = await fetchLiveSignals();
+          signals = { redditSpike: live.redditSpike, officialUpdate: !!live.officialUpdate };
+          meta.serverInfo = `cached=${live.cached} fetchedAt=${live.fetchedAt}`;
+          dataSourceEl.textContent = 'Live';
+        }catch(err){
+          // fallback to simulated
+          signals = simulateSignals();
+          meta.fetchError = String(err);
+          dataSourceEl.textContent = 'Simulated (live failed)';
+        }
+      } else {
+        signals = simulateSignals();
+        dataSourceEl.textContent = 'Simulated';
+      }
+
+      const score = computeScore(signals);
+      const confidence = computeConfidence(signals, score);
+
+      updateUI({...signals, score, confidence});
+      renderLogs({...signals, score, confidence}, meta);
+      setLastUpdated();
+
+      // Append to history and persist
+      const entry = { ts: new Date().toISOString(), score, redditSpike: signals.redditSpike, officialUpdate: signals.officialUpdate, confidence, source: dataSourceEl.textContent };
+      addToHistory(entry);
+
+      // small visual feedback on button if this was triggered manually
+      refreshBtn.classList.add('active');
+      setTimeout(()=> refreshBtn.classList.remove('active'), 150);
+    }
+
+    // Wire up manual button
+    refreshBtn.addEventListener('click', () => { runAnalysis(); });
+    // Wire up live toggle
+    if(liveToggle){ liveToggle.addEventListener('change', ()=> { runAnalysis(); }); }
+
+    // Initial display
+    renderChart(false);
+    // update chart on resize for responsive canvas
+    window.addEventListener('resize', ()=> renderChart(false));
+
+    // perform an initial run+append
+    runAnalysis();
+
+    // Auto-refresh every 5 minutes (300000ms)
+    setInterval(runAnalysis, AUTO_REFRESH_MS);
+
+  </script>
+</body>
+</html>

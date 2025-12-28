@@ -1,0 +1,23 @@
+{
+  "name": "enforcement-monitor-proxy",
+  "version": "1.0.0",
+  "description": "Local proxy to fetch public signals for the Enforcement Activity Monitor (sample)",
+  "main": "server.js",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/test.js",
+    "lint": "eslint . --ext .js",
+    "revert-node-baks": "node scripts/revert-node-baks.js"
+  },
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.2.1",
+    "node-fetch": "^2.6.7"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.2"
+  }
+}
